@@ -1,0 +1,93 @@
+/* Écran de confirmation, vue retenue le 2026-12-06 (da/retenue/vue-retenue-2026-12-06.png).
+   Polices embarquées par construire.py : Shantell Sans (texte manuscrit), Baloo 2 ExtraBold (gros lettrages), licence OFL.
+   Les traits, cadres, cases, le bandeau et les gros lettrages sont dessinés par contenu/dessin.js (matière fixe, pas d'animation). */
+*{box-sizing:border-box}
+:root{--encre:#161616;--papier:#f4ecdf;--main:"Shantell Sans","Bradley Hand","Segoe Print",cursive}
+/* papier crème à grain en relief (bruit éclairé), généré en SVG, fixe */
+html{background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3' diffuseConstant='1'%3E%3CfeDistantLight azimuth='60' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='.26 0 0 0 .743 0 .26 0 0 .711 0 0 .26 0 .66 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23p)'/%3E%3C/svg%3E")}
+body{margin:0;color:var(--encre);font:400 18px/1.3 var(--main)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-trait]{position:relative}
+svg.trait{position:absolute;left:-8px;top:-8px;pointer-events:none;overflow:visible}
+svg.lettre{display:block;height:auto;overflow:visible}
+.screen{position:relative;max-width:430px;min-height:100vh;margin:0 auto;padding:20px 19px 14px 18px}
+
+/* texte vertical « 2027 / H-ORS DU TEMPS », sans trait (choix de l'utilisateur) */
+.bord{position:absolute;writing-mode:vertical-rl;font-size:15.5px;font-weight:640;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.bord>span{position:relative}
+.bord.haut{right:2px;top:12px}
+.bord.bas{left:3px;bottom:12px;transform:rotate(180deg)}
+
+/* bandeau « Salut Prénom » */
+.banniere{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:71px;margin:0 37px 0 4px;padding:2px 10px 0 20px}
+.salut,.nom{position:relative}
+.salut{flex:none;color:var(--papier);font-size:28px;font-weight:450;align-self:flex-end;margin-bottom:10px;letter-spacing:.01em}
+.nom{flex:0 1 auto;min-width:0;display:flex;justify-content:flex-end;--taille:68px}
+/* prénom long : « Salut » passe au-dessus, le prénom prend toute la largeur (classe posée par dessin.js) */
+.banniere.replie{flex-direction:column;align-items:stretch;gap:0;padding-top:6px;padding-bottom:4px}
+.banniere.replie .salut{align-self:flex-start;margin:0}
+
+
+/* « On t'invite à nos 30 ans. » en sous-titre sur une seule ligne : la taille suit la largeur (13,2 em de long en Shantell 780) */
+.invitation{margin:22px 30px 24px 0;font-size:calc((min(100vw, 430px) - 70px) / 13.6);font-weight:780;text-align:right;line-height:1.12;white-space:nowrap}
+.haut-grille{display:grid;grid-template-columns:38% 1fr;gap:0;align-items:start;margin-right:14px}
+.cadre-logo{padding:4px 0 0 0}
+.cadre-logo .logo{width:152%;max-width:206px;position:relative;left:6px;height:auto;display:block;color:var(--encre);margin-left:-12px;margin-top:-6px}
+.infos{display:flex;flex-direction:column;gap:10px;min-width:0}
+.feuilles{margin:-2px 0 -6px}
+.calendrier{display:block;width:88%;height:auto;color:var(--encre);margin-left:2px}
+.ligne{display:flex;align-items:center;gap:10px;margin:0;font-size:15.5px;line-height:1.15;padding-left:22px}
+.ico{width:33px;height:33px;flex:none;color:var(--encre)}
+.ico.voiture{width:42px;height:27px;margin-left:-5px}
+.prix{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:16px;padding-left:24px;white-space:nowrap}
+.prix b{font-weight:640;font-size:20px;padding:2px 9px;white-space:nowrap}
+.prix b>svg.trait+*{position:relative}
+.inclus{list-style:none;margin:6px 0 0;padding:0 0 0 58px;display:flex;flex-direction:column;gap:5px;font-size:15.5px}
+.inclus li{display:flex;align-items:center;gap:10px}
+.inclus .ico{width:33px;height:28px}
+
+/* compteur H- */
+.compte{display:flex;align-items:center;gap:8px;margin:26px 0 0 6px;padding:6px 0 6px 48px;min-height:82px}
+.coeur{position:absolute;left:-12px;top:50%;width:64px;height:64px;transform:translateY(-50%)}
+.chiffres{flex:0 1 auto;min-width:0;--taille:74px}
+.compte .leg{margin-left:auto;flex:none;font-size:16.5px;font-weight:500;letter-spacing:0;text-transform:uppercase;white-space:nowrap;padding-top:20px}
+
+/* questionnaire */
+fieldset.qcm{display:block;margin:30px 0 0 12px;padding:0 10px 6px 16px;border:0;min-width:0}
+legend{float:left;padding:0 6px 0 4px;margin:0 0 2px -6px;font-size:19.5px;font-weight:430;line-height:1.3;position:relative}
+legend+*{clear:both}
+.opt{display:block;cursor:pointer}
+.opt input,.plus input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt>span,.plus>span{display:flex;gap:12px;align-items:center;padding:8px 0 9px}
+.opt .n{display:none}
+.opt em,.plus em{font-style:normal;font-size:16.6px;line-height:1.2;position:relative}
+.case{display:block;flex:none;width:23px;height:23px}
+.case .coche{display:none}
+.opt input:checked+span .coche,.plus input:checked+span .coche{display:inline}
+.opt input:checked+span em,.plus input:checked+span em{font-weight:400}
+.opt input:focus-visible+span .case,.plus input:focus-visible+span .case{outline:3px solid #06c;outline-offset:3px}
+.plus{display:block;margin:26px 0 0 15px;padding:6px 16px 6px 16px;cursor:pointer}
+.plus[hidden]{display:none}
+/* après la date limite : rappel de la réponse dans le même cadre que le questionnaire, puis un mot */
+.apres[hidden],.recap[hidden],.recap-plus[hidden]{display:none}
+.recap{display:block;margin:30px 0 0 12px;padding:0 10px 8px 16px}
+.recap .legende{float:left;margin:0 0 2px -6px;padding:0 6px 0 4px;font-size:19.5px;font-weight:430;line-height:1.3;position:relative}
+.recap .legende+*{clear:both}
+.recap-choix,.recap-plus{margin:0}
+.recap-choix>span,.recap-plus>span{display:flex;gap:12px;align-items:center;padding:8px 0 9px}
+.recap em{font-style:normal;font-size:16.6px;line-height:1.2;position:relative}
+.recap:not(.avec-plus) .recap-choix>span>svg.trait{display:none}
+.case.coche-on .coche{display:inline}
+.apres-texte{margin:22px 8px 0 15px;font-size:18px;line-height:1.4}
+.msg{min-height:2.4em;margin:8px 0 0 15px;font-size:15px}.msg.err{color:#b00;text-decoration:underline}.msg.ok{font-weight:560}
+@media (max-width:370px){
+  .nom{--taille:58px}.salut{font-size:23px}.banniere{padding-left:14px}
+  .invitation{margin:18px 28px 18px 0}
+  .haut-grille{grid-template-columns:34% 1fr;margin-right:12px}
+  .cadre-logo .logo{width:128%;margin-left:-8px}
+  .ligne,.inclus{font-size:14px}.ligne{padding-left:8px;gap:7px}.ico{width:28px;height:28px}.ico.voiture{width:38px;height:23px;margin-left:-4px}
+  .prix{font-size:14px;padding-left:10px}.prix b{font-size:17px}.inclus{padding-left:34px}.inclus .ico{width:28px;height:24px}
+  .chiffres{--taille:62px}.compte .leg{font-size:14px}.compte{padding-left:44px}.coeur{width:54px;height:54px;left:-10px}
+  .opt em,.plus em{font-size:15.5px}
+}
+
