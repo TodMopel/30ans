@@ -180,13 +180,14 @@ legend+*{clear:both}
 <script src="config.js"></script>
 <script>const CONTENU = {"kicker": "Août 2027", "titre": "Hors du temps", "intro": "On t'invite à nos 30 ans. C'est du 13 au 15 août.", "question": "Seras-tu présent ?", "choix": ["Déjà dans mon agenda, j'ai hâte", "Très envie, je m'organise", "Envie, mais ça dépend de l'endroit", "Je ne sais pas encore", "Je ne viens pas"], "pied": "Play with us & danse", "plus_label": "Je viens avec un +1", "envoi": "Envoi...", "echec": "L'envoi a échoué, touche ta réponse pour réessayer.", "ok": "Merci {prenom}, c'est noté ! Tu peux changer d'avis en touchant un autre choix.", "ok_test": "Mode test : rien n'est envoyé.", "salut": "Salut", "lien_incomplet": "Ce lien est incomplet : utilise celui qu'on t'a envoyé.", "date_limite": "2027-01-15T00:00:00+01:00", "date_evenement": "2027-08-13T14:00:00+02:00", "compte_legende": "pour répondre", "invitation": "On t'invite à nos 30 ans.", "bord": "2027 / H-ORS DU TEMPS", "mois": "Août", "jours": ["13", "14", "15"], "lieu": "Lieu bientôt connu", "trajet": "1 h max de Paris", "prix": "100 €", "prix_suite": "tout compris", "inclus": ["Logement", "Repas", "Bières & vin"], "compte_legende_apres": "avant la fête", "clos": "Les réponses sont closes depuis le {date_limite}.", "lecture_echec": "Impossible de retrouver ta réponse pour l'instant. Réessaie un peu plus tard.", "recap_legende": "Ta réponse", "recap_sans_reponse": "Pas de réponse reçue", "ecrans_apres": {"vient": {"choix": [0, 1], "titre": "Tu es sur la liste !", "texte": "On a hâte de te voir. Le lieu et le programme arriveront ici dès qu'on les aura."}, "hesite": {"choix": [2, 3], "titre": "On compte sur toi", "texte": "Les réponses sont closes depuis le {date_limite} et tu n'étais pas encore sûr. Écris-nous vite pour qu'on te garde une place."}, "vient_pas": {"choix": [4], "titre": "Tu vas nous manquer", "texte": "Dommage ! Si tes plans changent, écris-nous, on verra ce qu'on peut faire."}, "sans_reponse": {"choix": [], "titre": "Les réponses sont closes", "texte": "On n'a pas reçu ta réponse avant le {date_limite}. Si tu veux venir, écris-nous vite."}}};
 /* Comportement de l'écran des invités. Source unique : contenu/ecran.js
-   Le prénom vient du lien (?p=Prénom), il n'y a pas de champ : il correspond à une ligne du tableur.
+   Le lien (QR code) ne contient que la clé personnelle ?k= : le script renvoie le prénom, la case +1 et la réponse déjà donnée.
+   ?p=Prénom ne sert qu'au mode test et aux aperçus, sans tableur.
    Avant la date limite : toucher un choix envoie la réponse (on peut en changer), la réponse déjà donnée est recochée.
    Après la date limite : les réponses sont figées, l'écran montre la réponse de l'invité (4 écrans possibles,
    contenu.ecrans_apres) et le compteur H- compte les heures jusqu'au début de la fête (contenu.date_evenement).
    Tableur : Google Sheet + Apps Script (serveur/), adresse dans config.js (scriptUrl). Sans adresse : mode test,
    les réponses restent dans le navigateur.
-   Paramètres : p=Prénom  k=clé personnelle (générée par outils/liens.py, exigée par le script)  plus=1 (case cochée) | 0 (décochée, défaut) | non (case masquée)
+   Paramètres : k=clé personnelle (outils/liens.py, exigée par le script)  p=Prénom et plus=1|0|non : mode test et aperçus seulement
    Aperçu : apres=1 force l'écran d'après la date limite ; r=1 à 5 simule la réponse (numéro du choix), r=0 aucune. */
 function brancherEcran(ecran, contenu, config, simulation, prenomDefaut) {
   const q = new URLSearchParams(location.search);
@@ -198,15 +199,19 @@ function brancherEcran(ecran, contenu, config, simulation, prenomDefaut) {
   compter(); setInterval(compter, 60000);
   const plus = ecran.querySelector('input[name=plus]');
   const radios = [...ecran.querySelectorAll('input[name=motivation]')];
-  const prenom = (q.get('p') || '').trim().slice(0, 40) || (simulation ? (prenomDefaut || 'Prénom') : '');
-  ecran.querySelectorAll('[data-prenom]').forEach(e => { e.textContent = prenom; });
-  const pl = (q.get('plus') || '').toLowerCase();
-  if (plus && (pl === '1' || pl === 'oui')) plus.checked = true;
-  if (plus && pl === 'non') { plus.checked = false; const l = plus.closest('.plus'); if (l) l.hidden = true; }
+  let prenom = (q.get('p') || '').trim().slice(0, 40) || (simulation ? (prenomDefaut || 'Prénom') : '');
+  let pl = (q.get('plus') || '').toLowerCase();
+  const montrerPrenom = () => { ecran.querySelectorAll('[data-prenom]').forEach(e => { e.textContent = prenom; }); window.dispatchEvent(new Event('redessiner')); };
+  const reglerPlus = () => {
+    if (plus && (pl === '1' || pl === 'oui')) plus.checked = true;
+    if (plus && pl === 'non') { plus.checked = false; const l = plus.closest('.plus'); if (l) l.hidden = true; }
+  };
+  montrerPrenom(); reglerPlus();
   const cleInvite = (q.get('k') || '').trim().slice(0, 40);
   const dire = (texte, etat) => { if (!msg) return; msg.textContent = texte; msg.className = 'msg ' + (etat || ''); };
   const dateLimite = new Date(contenu.date_limite).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(' ', '\u00a0');
-  if (!prenom || (!simulation && config.scriptUrl && !cleInvite && !q.has('r'))) { dire(contenu.lien_incomplet, 'err'); radios.concat(plus || []).forEach(i => { i.disabled = true; }); return; }
+  const viaScript = !simulation && config.scriptUrl && !q.has('r');
+  if (viaScript ? !cleInvite : !prenom) { dire(contenu.lien_incomplet, 'err'); radios.concat(plus || []).forEach(i => { i.disabled = true; }); return; }
 
   // Lecture de la réponse déjà donnée : { motivation, plus } ou null
   async function lireReponse() {
@@ -216,9 +221,11 @@ function brancherEcran(ecran, contenu, config, simulation, prenomDefaut) {
     }
     if (simulation) return null;
     if (config.scriptUrl) {
-      const r = await fetch(config.scriptUrl + '?p=' + encodeURIComponent(prenom) + '&k=' + encodeURIComponent(cleInvite));
+      const r = await fetch(config.scriptUrl + '?k=' + encodeURIComponent(cleInvite));
       const d = await r.json();
       if (!d.ok) throw new Error(d.erreur || 'lecture');
+      prenom = d.prenom; pl = String(d.plus || '0').toLowerCase();
+      montrerPrenom(); reglerPlus();
       return d.reponse;
     }
     const l = JSON.parse(localStorage.getItem('reponses-test') || '[]').filter(x => x.prenom === prenom);
@@ -234,12 +241,12 @@ function brancherEcran(ecran, contenu, config, simulation, prenomDefaut) {
     const radio = radios.find(x => x.value === rep.motivation);
     if (radio) radio.checked = true;
     if (plus && pl !== 'non') plus.checked = rep.plus === 'Oui';
-    dernier = JSON.stringify({ prenom, cle: cleInvite, motivation: rep.motivation, plus: plus && plus.checked ? 'Oui' : 'Non' });
+    dernier = JSON.stringify({ cle: cleInvite, motivation: rep.motivation, plus: plus && plus.checked ? 'Oui' : 'Non' });
   }).catch(err => { if (err.message === 'cle') dire(contenu.lien_incomplet, 'err'); });
   async function envoyer() {
     const choix = radios.find(r => r.checked);
     if (!choix) return;
-    const donnees = { prenom, cle: cleInvite, motivation: choix.value, plus: plus && plus.checked ? 'Oui' : 'Non' };
+    const donnees = { cle: cleInvite, motivation: choix.value, plus: plus && plus.checked ? 'Oui' : 'Non' };
     const signature = JSON.stringify(donnees);
     if (signature === dernier) return;
     dire(contenu.envoi, 'pending');
@@ -253,7 +260,7 @@ function brancherEcran(ecran, contenu, config, simulation, prenomDefaut) {
         if (!d.ok) throw new Error(d.erreur || 'envoi');
       } else if (!simulation) {
         const l = JSON.parse(localStorage.getItem('reponses-test') || '[]');
-        l.push({ ...donnees, le: new Date().toISOString() });
+        l.push({ prenom, ...donnees, le: new Date().toISOString() });
         localStorage.setItem('reponses-test', JSON.stringify(l));
       }
     } catch (err) {
