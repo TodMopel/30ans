@@ -2,7 +2,7 @@
 
 Page statique pour GitHub Pages. Le HTML est généré : ne pas éditer `index.html` à la main,
 modifier `../contenu/` (texte et comportement) puis lancer `python3 ../outils/construire.py`.
-`base.css` est le style de la vue retenue du 2026-12-06 (polices Shantell Sans, Asap Condensed et Fira Sans Condensed dans `polices/`, embarquées par `construire.py` ; calendrier dans `contenu/icones.svg`, pictos dans `contenu/pictos.svg` ; traits, cases, bandeau, cœur et gros lettrages dessinés par `contenu/dessin.js`).
+`base.css` est le style de l'écran (parti de la vue retenue du 2026-12-06, depuis le 2026-12-10 on s'en écarte librement ; polices Shantell Sans, Asap Condensed, Fira Sans Condensed et Barlow Condensed italique 800 (titre) dans `polices/`, embarquées par `construire.py` ; calendrier dans `contenu/icones.svg`, pictos dans `contenu/pictos.svg` ; traits, cases, bandeau, cœur et gros lettrages dessinés par `contenu/dessin.js`).
 
 ## Brancher le tableur
 
@@ -18,10 +18,12 @@ navigateur et l'écran affiche « Mode test ».
 
 - **Avant la date limite** (`date_limite` dans `contenu.json`, 15 janvier 2027) : toucher une réponse envoie, on
   peut changer d'avis (la ligne de l'invité est mise à jour dans le tableur). La réponse déjà donnée est recochée.
-  Le compteur H- compte les heures jusqu'à la date limite.
+  Un bloc dit « On compte sur toi pour répondre avant le 15 janvier » (plus il y a de monde, plus le lieu sera grand).
 - **Après la date limite** : les réponses sont figées. L'écran rappelle la réponse et affiche l'un des 4 écrans
-  (`ecrans_apres` dans `contenu.json` : vient, hésite, ne vient pas, pas de réponse). Le compteur H- compte les
-  heures jusqu'au début de la fête (`date_evenement`, vendredi 13 août 2027 à 14 h).
+  (`ecrans_apres` dans `contenu.json` : vient, hésite, ne vient pas, pas de réponse) ; le bloc d'appel dit « Les
+  réponses sont closes depuis le 15 janvier ». Plus de compteur H- (retiré le 2026-12-10).
+- **Chargement et apparition** : le logo 30 ans reste affiché tant que le prénom n'est pas lu (1,1 s mini, 9 s maxi), puis la
+  page se dessine au feutre (`animerEcran` dans `contenu/dessin.js`, rythme réglable par `RYTHME`, rien si `prefers-reduced-motion`).
 
 Aperçu des écrans d'après : ajouter `&apres=1` au lien, et `&r=1` à `&r=5` pour simuler une réponse (numéro du
 choix), `&r=0` pour « pas de réponse ».

@@ -28,29 +28,31 @@ svg.lettre{display:block;height:auto;overflow:visible}
 .banniere.replie .salut{align-self:flex-start;margin:0}
 
 
-/* « On t'invite à nos 30 ans. » en sous-titre sur une seule ligne : la taille suit la largeur (13,2 em de long en Shantell 780) */
-.invitation{margin:22px 30px 24px 0;font-size:calc((min(100vw, 430px) - 70px) / 13.6);font-weight:780;text-align:right;line-height:1.12;white-space:nowrap}
-.haut-grille{display:grid;grid-template-columns:38% 1fr;gap:0;align-items:start;margin-right:14px}
-.cadre-logo{padding:4px 0 0 0}
-.cadre-logo .logo{width:152%;max-width:206px;position:relative;left:6px;height:auto;display:block;color:var(--encre);margin-left:-12px;margin-top:-6px}
-.infos{display:flex;flex-direction:column;gap:10px;min-width:0}
-.feuilles{margin:-2px 0 -6px}
-.calendrier{display:block;width:88%;height:auto;color:var(--encre);margin-left:2px}
-.ligne{display:flex;align-items:center;gap:10px;margin:0;font-size:15.5px;line-height:1.15;padding-left:22px}
+/* « On t'invite à nos 30 ans » : le titre de la page, sur deux lignes centrées, la taille suit la largeur */
+.invitation{margin:16px 37px 0 4px;font-family:'Barlow Condensed',var(--main);font-style:italic;text-transform:uppercase;font-size:calc((min(100vw, 430px) - 84px) / 5);font-weight:800;text-align:center;line-height:1;transform:rotate(-1.5deg)}
+.invitation span{display:block;white-space:nowrap}
+.reve{margin:10px 37px 22px 4px;text-align:center;font-size:17px;font-weight:430;line-height:1.3;white-space:pre-line}
+.haut-grille{margin:0 37px 0 4px}
+.infos{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;text-align:center}
+.feuilles{margin:-2px 0 0;width:100%}
+.calendrier{display:block;width:min(66%,270px);height:auto;color:var(--encre);margin:0 auto}
+.ligne{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:17px;line-height:1.15}
 .ico{width:33px;height:33px;flex:none;color:var(--encre)}
 .ico.voiture{width:42px;height:27px;margin-left:-5px}
-.prix{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:16px;padding-left:24px;white-space:nowrap}
-.prix b{font-weight:640;font-size:20px;padding:2px 9px;white-space:nowrap}
+.prix{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0;font-size:17px;white-space:nowrap}
+.prix b{font-weight:640;font-size:22px;padding:2px 9px;white-space:nowrap}
 .prix b>svg.trait+*{position:relative}
-.inclus{list-style:none;margin:6px 0 0;padding:0 0 0 58px;display:flex;flex-direction:column;gap:5px;font-size:15.5px}
+.inclus{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:16.5px;text-align:left}
 .inclus li{display:flex;align-items:center;gap:10px}
 .inclus .ico{width:33px;height:28px}
 
-/* compteur H- */
-.compte{display:flex;align-items:center;gap:8px;margin:26px 0 0 6px;padding:6px 0 6px 48px;min-height:82px}
-.coeur{position:absolute;left:-12px;top:50%;width:64px;height:64px;transform:translateY(-50%)}
-.chiffres{flex:0 1 auto;min-width:0;--taille:74px}
-.compte .leg{margin-left:auto;flex:none;font-size:16.5px;font-weight:500;letter-spacing:0;text-transform:uppercase;white-space:nowrap;padding-top:20px}
+/* appel à répondre, entre deux filets : date limite et pourquoi la réponse compte */
+.compte{margin:30px 37px 0 4px;padding:16px 12px 16px;text-align:center}
+.appel-titre{margin:0;font-size:19px;font-weight:700;line-height:1.25;text-wrap:balance}
+.appel-texte{margin:8px 0 0;font-size:16px;font-weight:430;line-height:1.35;text-wrap:balance}
+.appel-texte[hidden]{display:none}
+/* petit cœur au feutre, en fin de phrase de rêve */
+.coeur{display:inline-block;vertical-align:-9px;width:34px;height:34px;margin-left:-2px}
 
 /* questionnaire */
 fieldset.qcm{display:block;margin:30px 0 0 12px;padding:0 10px 6px 16px;border:0;min-width:0}
@@ -78,16 +80,28 @@ legend+*{clear:both}
 .recap em{font-style:normal;font-size:16.6px;line-height:1.2;position:relative}
 .recap:not(.avec-plus) .recap-choix>span>svg.trait{display:none}
 .case.coche-on .coche{display:inline}
-.apres-texte{margin:22px 8px 0 15px;font-size:18px;line-height:1.4}
-.msg{min-height:2.4em;margin:8px 0 0 15px;font-size:15px}.msg.err{color:#b00;text-decoration:underline}.msg.ok{font-weight:560}
+.apres-texte{margin:22px 8px 0 15px;font-size:18px;line-height:1.4;text-align:center;text-wrap:balance}
+.msg{min-height:2.4em;margin:8px 0 0 15px;font-size:15px;text-align:center}.msg.err{color:#b00;text-decoration:underline}.msg.ok{font-weight:560}
 @media (max-width:370px){
   .nom{--taille:58px}.salut{font-size:23px}.banniere{padding-left:14px}
-  .invitation{margin:18px 28px 18px 0}
-  .haut-grille{grid-template-columns:34% 1fr;margin-right:12px}
-  .cadre-logo .logo{width:128%;margin-left:-8px}
-  .ligne,.inclus{font-size:14px}.ligne{padding-left:8px;gap:7px}.ico{width:28px;height:28px}.ico.voiture{width:38px;height:23px;margin-left:-4px}
-  .prix{font-size:14px;padding-left:10px}.prix b{font-size:17px}.inclus{padding-left:34px}.inclus .ico{width:28px;height:24px}
-  .chiffres{--taille:62px}.compte .leg{font-size:14px}.compte{padding-left:44px}.coeur{width:54px;height:54px;left:-10px}
+  .invitation{margin-top:12px}.reve{font-size:15.5px;margin-bottom:16px}
+  .ligne,.inclus,.prix{font-size:15px}.ligne{gap:8px}.ico{width:30px;height:30px}.ico.voiture{width:40px;height:25px;margin-left:-4px}.prix b{font-size:19px}.inclus .ico{width:30px;height:26px}
+  .appel-titre{font-size:17.5px}.appel-texte{font-size:15px}.coeur{width:30px;height:30px;vertical-align:-7px}
   .opt em,.plus em{font-size:15.5px}
 }
 
+
+/* écran de chargement (logo 30 ans sur le papier) puis apparition de la page, élément par élément */
+.chargement{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.chargement .logo{width:min(46vw,200px);height:auto;color:var(--encre);animation:respire 2.4s ease-in-out infinite}
+.chargement span{font-size:14px;font-weight:640;letter-spacing:.14em;animation:respire 2.4s ease-in-out infinite .3s}
+.chargement.fin{opacity:0;transform:scale(1.07)}
+@keyframes respire{0%,100%{opacity:.55;transform:scale(.97) rotate(-1deg)}50%{opacity:1;transform:scale(1) rotate(1deg)}}
+/* apparition au feutre : chaque morceau est révélé comme tracé de gauche à droite (texte, pictos) ou de haut en bas (logo), les traits se dessinent
+   (contenu/dessin.js, animerEcran). Avant « pret », la page est invisible. */
+.screen:not(.pret){visibility:hidden}
+.va{-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 45%,transparent 55%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.va.v{-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 55%);mask-image:linear-gradient(180deg,#000 45%,transparent 55%);-webkit-mask-size:100% 260%;mask-size:100% 260%;-webkit-mask-position:0 100%;mask-position:0 100%}
+@keyframes revele{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes trace{from{stroke-dashoffset:1.01}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.chargement .logo,.chargement span{animation:none}.chargement.fin{transform:none}}
