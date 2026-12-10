@@ -1,95 +1,99 @@
-/* Écran de confirmation, vue retenue le 2026-12-06 (da/retenue/vue-retenue-2026-12-06.png).
-   Polices embarquées par construire.py : Shantell Sans (texte manuscrit), Baloo 2 ExtraBold (gros lettrages), licence OFL.
-   Les traits, cadres, cases, le bandeau et les gros lettrages sont dessinés par contenu/dessin.js (matière fixe, pas d'animation). */
+/* Écran de confirmation, refonte d'après l'écran d'Agathe (da/agathe/ecran-agathe-2026-12-10.jpg), intégré le 2026-12-10.
+   Tout est dessiné à l'échelle de la largeur : 1 unité --u = 1 pixel de son image (4500 de large), plafonné à 430 px, donc identique sur tous les téléphones.
+   Les positions (--x --y --w --h) sont en pixels de son image, relatives à leur bande (contenu/ecran.html).
+   Polices embarquées par construire.py ; fonds noirs, cadres, cases, cœurs dessinés par contenu/dessin.js ; formes vectorisées : contenu/agathe.json. */
 *{box-sizing:border-box}
-:root{--encre:#161616;--papier:#f4ecdf;--main:"Shantell Sans","Bradley Hand","Segoe Print",cursive}
-/* papier crème à grain en relief (bruit éclairé), généré en SVG, fixe */
-html{background:var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3' diffuseConstant='1'%3E%3CfeDistantLight azimuth='60' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='.26 0 0 0 .743 0 .26 0 0 .711 0 0 .26 0 .66 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23p)'/%3E%3C/svg%3E")}
+:root{--encre:#161616;--papier:#f4ecdf;--rouge:#e0525e;--main:"Shantell Sans","Bradley Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand",cursive;--cond:"Barlow Condensed","Arial Narrow",sans-serif;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3' diffuseConstant='1'%3E%3CfeDistantLight azimuth='60' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='.26 0 0 0 .743 0 .26 0 0 .711 0 0 .26 0 .66 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23p)'/%3E%3C/svg%3E")}
+html{background:var(--papier) var(--grain)}
 body{margin:0;color:var(--encre);font:400 18px/1.3 var(--main)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 [data-trait]{position:relative}
-svg.trait{position:absolute;left:-8px;top:-8px;pointer-events:none;overflow:visible}
+svg.trait,img.trait{position:absolute;left:-8px;top:-8px;pointer-events:none;overflow:visible;max-width:none}
 svg.lettre{display:block;height:auto;overflow:visible}
-.screen{position:relative;max-width:430px;min-height:100vh;margin:0 auto;padding:20px 19px 14px 18px}
+.screen{--u:calc(min(100vw, 430px) / 4500);position:relative;max-width:430px;margin:0 auto;overflow-x:clip;color:var(--encre)}
+.screen [data-ap]{opacity:1}
 
-/* texte vertical « 2027 / H-ORS DU TEMPS », sans trait (choix de l'utilisateur) */
-.bord{position:absolute;writing-mode:vertical-rl;font-size:15.5px;font-weight:640;letter-spacing:.05em;text-transform:uppercase;line-height:1}
-.bord>span{position:relative}
-.bord.haut{right:2px;top:12px}
-.bord.bas{left:3px;bottom:12px;transform:rotate(180deg)}
+/* bandes (hauteur et positions en pixels de l'image d'Agathe) */
+.bande{position:relative;height:calc(var(--u) * var(--h))}
+.bande>*{position:absolute}
+.t,.boite,.fond,.forme,.coeur,.titre,.bord,.prix{left:calc(var(--u) * var(--x));top:calc(var(--u) * var(--y));width:calc(var(--u) * var(--w));height:calc(var(--u) * var(--h))}
+.t{margin:0;display:flex;align-items:center}
+.boite{display:block}
+.boite.papier{background:var(--papier) var(--grain)}
+.forme{display:block;overflow:visible}
+.f-calendrier,.souligne{color:var(--encre)}
+.f-epingle,.f-voiture{color:var(--papier)}
+.f-lit,.f-verres,.f-exclam1,.f-exclam2,.f-exclam3,.f-croix{color:var(--rouge)}
 
-/* bandeau « Salut Prénom » */
-.banniere{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:71px;margin:0 37px 0 4px;padding:2px 10px 0 20px}
-.salut,.nom{position:relative}
-.salut{flex:none;color:var(--papier);font-size:28px;font-weight:450;align-self:flex-end;margin-bottom:10px;letter-spacing:.01em}
-.nom{flex:0 1 auto;min-width:0;display:flex;justify-content:flex-end;--taille:68px}
-/* prénom long : « Salut » passe au-dessus, le prénom prend toute la largeur (classe posée par dessin.js) */
-.banniere.replie{flex-direction:column;align-items:stretch;gap:0;padding-top:6px;padding-bottom:4px}
-.banniere.replie .salut{align-self:flex-start;margin:0}
+/* prix : ovale rouge dessiné, le texte est du vrai texte */
+.prix{display:flex;align-items:center;justify-content:center;color:var(--rouge);font-size:calc(var(--u) * 330);font-weight:800;white-space:nowrap;letter-spacing:.02em}
+.prix>span{position:relative}
 
+/* haut : bandeau « Salut Prénom », titre */
+.salut{font-size:calc(var(--u) * 300);font-weight:560;color:var(--papier);letter-spacing:.01em;white-space:nowrap}
+.nom{justify-content:flex-end;--taille:60px}
+.titre{margin:0;font-family:var(--cond);font-style:italic;font-weight:800;text-transform:uppercase;font-size:calc(var(--u) * 770);line-height:calc(var(--u) * 760);color:var(--encre)}
+.titre span{display:block;white-space:nowrap;transform-origin:left center;transform:scaleX(var(--sx,.86))}
+.titre .l2{margin-left:calc(var(--u) * 380)}
+.mode-apres .souligne,.mode-apres .coeur[data-graine="3"]{display:none}
+.titre.mot{left:calc(var(--u) * 217);width:calc(var(--u) * 4054);font-size:calc(var(--u) * 560);line-height:calc(var(--u) * 540);text-align:center;text-wrap:balance;display:flex;align-items:center;justify-content:center}
+.reve{justify-content:center;text-align:center}
 
-/* « On t'invite à nos 30 ans » : le titre de la page, sur deux lignes centrées, la taille suit la largeur */
-.invitation{margin:16px 37px 0 4px;font-family:'Barlow Condensed',var(--main);font-style:italic;text-transform:uppercase;font-size:calc((min(100vw, 430px) - 84px) / 5);font-weight:800;text-align:center;line-height:1;transform:rotate(-1.5deg)}
-.invitation span{display:block;white-space:nowrap}
-.reve{margin:10px 37px 22px 4px;text-align:center;font-size:17px;font-weight:430;line-height:1.3;white-space:pre-line}
-.haut-grille{margin:0 37px 0 4px}
-.infos{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;text-align:center}
-.feuilles{margin:-2px 0 0;width:100%}
-.calendrier{display:block;width:min(66%,270px);height:auto;color:var(--encre);margin:0 auto}
-.ligne{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:17px;line-height:1.15}
-.ico{width:33px;height:33px;flex:none;color:var(--encre)}
-.ico.voiture{width:42px;height:27px;margin-left:-5px}
-.prix{display:flex;align-items:center;justify-content:center;gap:8px;margin:3px 0;font-size:17px;white-space:nowrap}
-.prix b{font-weight:640;font-size:22px;padding:2px 9px;white-space:nowrap}
-.prix b>svg.trait+*{position:relative}
-.inclus{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:16.5px;text-align:left}
-.inclus li{display:flex;align-items:center;gap:10px}
-.inclus .ico{width:33px;height:28px}
+/* phrases en écriture (blanc sur noir) */
+.t.script{display:block}
+.script{font-family:var(--script);font-weight:600;font-size:calc(var(--u) * 280);line-height:calc(var(--u) * 335);color:var(--papier);white-space:nowrap}
+.script.reve{display:block;font-size:calc(var(--u) * 260)}
+.gras{font-weight:700}
+.inclus{display:block;text-align:center;line-height:calc(var(--u) * 305)}
+.inclus small{display:block;font-size:.66em;line-height:1.6}
+.rouge{font-family:var(--cond);font-style:italic;font-weight:400;text-transform:uppercase;color:var(--rouge);font-size:calc(var(--u) * 345);line-height:1;white-space:nowrap}
 
-/* appel à répondre, entre deux filets : date limite et pourquoi la réponse compte */
-.compte{margin:30px 37px 0 4px;padding:16px 12px 16px;text-align:center}
-.appel-titre{margin:0;font-size:19px;font-weight:700;line-height:1.25;text-wrap:balance}
-.appel-texte{margin:8px 0 0;font-size:16px;font-weight:430;line-height:1.35;text-wrap:balance}
+/* texte vertical « 2027 / H-ORS DU TEMPS » */
+.bord{position:absolute;display:flex;justify-content:center;writing-mode:vertical-rl;white-space:nowrap;font-size:calc(var(--u) * 160);font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.bord.g{transform:rotate(180deg)}
+
+/* appel à répondre (boîte papier sur le bandeau noir) */
+.appel{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0}
+.appel-titre{margin:0;max-width:calc(var(--u) * 2500);font-size:calc(var(--u) * 235);font-weight:700;line-height:calc(var(--u) * 315);text-wrap:balance}
+.appel-texte{margin:calc(var(--u) * 120) 0 0;max-width:calc(var(--u) * 3100);font-size:calc(var(--u) * 215);font-weight:500;line-height:calc(var(--u) * 295);text-wrap:balance}
 .appel-texte[hidden]{display:none}
-/* petit cœur au feutre, en fin de phrase de rêve */
-.coeur{display:inline-block;vertical-align:-9px;width:34px;height:34px;margin-left:-2px}
 
 /* questionnaire */
-fieldset.qcm{display:block;margin:30px 0 0 12px;padding:0 10px 6px 16px;border:0;min-width:0}
-legend{float:left;padding:0 6px 0 4px;margin:0 0 2px -6px;font-size:19.5px;font-weight:430;line-height:1.3;position:relative}
+.formulaire,.apres{margin:calc(var(--u) * 560) calc(var(--u) * 336) 0 calc(var(--u) * 292)}
+fieldset.qcm{display:block;margin:0;padding:0 calc(var(--u) * 120) calc(var(--u) * 60) calc(var(--u) * 140);border:0;min-width:0}
+legend{float:left;padding:0 calc(var(--u) * 80) 0 calc(var(--u) * 60);margin:calc(var(--u) * -200) 0 calc(var(--u) * 40) calc(var(--u) * 80);font-size:calc(var(--u) * 250);font-weight:600;line-height:1.2;position:relative}
 legend+*{clear:both}
 .opt{display:block;cursor:pointer}
 .opt input,.plus input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.opt>span,.plus>span{display:flex;gap:12px;align-items:center;padding:8px 0 9px}
-.opt .n{display:none}
-.opt em,.plus em{font-style:normal;font-size:16.6px;line-height:1.2;position:relative}
-.case{display:block;flex:none;width:23px;height:23px}
+.opt>span,.plus>span{display:flex;gap:calc(var(--u) * 160);align-items:center;padding:calc(var(--u) * 170) 0;min-height:44px}
+.opt em,.plus em{font-style:normal;font-size:calc(var(--u) * 200);font-weight:560;line-height:1.25;position:relative}
+.opt em b{font-weight:800}
+.case{display:block;flex:none;width:calc(var(--u) * 340);height:calc(var(--u) * 340);min-width:24px;min-height:24px}
 .case .coche{display:none}
 .opt input:checked+span .coche,.plus input:checked+span .coche{display:inline}
-.opt input:checked+span em,.plus input:checked+span em{font-weight:400}
 .opt input:focus-visible+span .case,.plus input:focus-visible+span .case{outline:3px solid #06c;outline-offset:3px}
-.plus{display:block;margin:26px 0 0 15px;padding:6px 16px 6px 16px;cursor:pointer}
+.raison{display:block;margin:0 0 calc(var(--u) * 140) calc(var(--u) * 500);padding:calc(var(--u) * 80)}
+.raison[hidden]{display:none}
+.raison textarea{display:block;width:100%;border:0;background:transparent;resize:none;font:560 max(16px, calc(var(--u) * 190))/1.3 var(--main);color:var(--encre);outline:0}
+.raison textarea::placeholder{color:#6d655a}
+.plus{display:block;margin:calc(var(--u) * 340) 0 0;padding:calc(var(--u) * 60) calc(var(--u) * 160)}
 .plus[hidden]{display:none}
-/* après la date limite : rappel de la réponse dans le même cadre que le questionnaire, puis un mot */
 .apres[hidden],.recap[hidden],.recap-plus[hidden]{display:none}
-.recap{display:block;margin:30px 0 0 12px;padding:0 10px 8px 16px}
-.recap .legende{float:left;margin:0 0 2px -6px;padding:0 6px 0 4px;font-size:19.5px;font-weight:430;line-height:1.3;position:relative}
+.recap{display:block;margin:0;padding:0 calc(var(--u) * 120) calc(var(--u) * 60) calc(var(--u) * 140)}
+.recap .legende{float:left;margin:calc(var(--u) * -200) 0 calc(var(--u) * 40) calc(var(--u) * 80);padding:0 calc(var(--u) * 80) 0 calc(var(--u) * 60);font-size:calc(var(--u) * 250);font-weight:600;line-height:1.2;position:relative}
 .recap .legende+*{clear:both}
 .recap-choix,.recap-plus{margin:0}
-.recap-choix>span,.recap-plus>span{display:flex;gap:12px;align-items:center;padding:8px 0 9px}
-.recap em{font-style:normal;font-size:16.6px;line-height:1.2;position:relative}
+.recap-choix>span,.recap-plus>span{display:flex;gap:calc(var(--u) * 160);align-items:center;padding:calc(var(--u) * 170) 0}
+.recap em{font-style:normal;font-size:calc(var(--u) * 200);font-weight:560;line-height:1.25;position:relative}
 .recap:not(.avec-plus) .recap-choix>span>svg.trait{display:none}
 .case.coche-on .coche{display:inline}
-.apres-texte{margin:22px 8px 0 15px;font-size:18px;line-height:1.4;text-align:center;text-wrap:balance}
-.msg{min-height:2.4em;margin:8px 0 0 15px;font-size:15px;text-align:center}.msg.err{color:#b00;text-decoration:underline}.msg.ok{font-weight:560}
-@media (max-width:370px){
-  .nom{--taille:58px}.salut{font-size:23px}.banniere{padding-left:14px}
-  .invitation{margin-top:12px}.reve{font-size:15.5px;margin-bottom:16px}
-  .ligne,.inclus,.prix{font-size:15px}.ligne{gap:8px}.ico{width:30px;height:30px}.ico.voiture{width:40px;height:25px;margin-left:-4px}.prix b{font-size:19px}.inclus .ico{width:30px;height:26px}
-  .appel-titre{font-size:17.5px}.appel-texte{font-size:15px}.coeur{width:30px;height:30px;vertical-align:-7px}
-  .opt em,.plus em{font-size:15.5px}
-}
+.apres-texte{margin:calc(var(--u) * 300) 0 0;font-size:calc(var(--u) * 220);font-weight:500;line-height:1.4;text-align:center;text-wrap:balance}
+.msg{min-height:2.4em;margin:calc(var(--u) * 120) 0 0;font-size:max(14px, calc(var(--u) * 170));text-align:center}.msg.err{color:#b00;text-decoration:underline}.msg.ok{font-weight:600}
 
+/* pied */
+.pied{margin:calc(var(--u) * 1300) 0 0;padding-bottom:calc(var(--u) * 250);text-align:center;font-family:var(--cond);font-style:italic;color:var(--encre)}
+.pied-titre{margin:0;font-size:calc(var(--u) * 700);font-weight:300;line-height:1;white-space:nowrap}
+.signature{margin:calc(var(--u) * 260) 0 0;font-size:calc(var(--u) * 165);font-weight:400}
 
 /* écran de chargement (logo 30 ans sur le papier) puis apparition de la page, élément par élément */
 .chargement{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s ease,transform .6s ease;pointer-events:none}

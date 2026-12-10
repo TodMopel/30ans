@@ -2,7 +2,7 @@
 
 Page statique pour GitHub Pages. Le HTML est généré : ne pas éditer `index.html` à la main,
 modifier `../contenu/` (texte et comportement) puis lancer `python3 ../outils/construire.py`.
-`base.css` est le style de l'écran (parti de la vue retenue du 2026-12-06, depuis le 2026-12-10 on s'en écarte librement ; polices Shantell Sans, Asap Condensed, Fira Sans Condensed et Barlow Condensed italique 800 (titre) dans `polices/`, embarquées par `construire.py` ; calendrier dans `contenu/icones.svg`, pictos dans `contenu/pictos.svg` ; traits, cases, bandeau, cœur et gros lettrages dessinés par `contenu/dessin.js`).
+`base.css` est le style de l'écran (refonte d'après l'écran d'Agathe le 2026-12-10, image de référence : `../da/agathe/ecran-agathe-2026-12-10.jpg`). Tout est dessiné à l'échelle de la largeur (1 unité `--u` = 1 pixel de son image de 4500 de large, plafonné à 430 px) : identique sur tous les téléphones. Les positions `--x --y --w --h` de `contenu/ecran.html` sont en pixels de son image. Polices embarquées par `construire.py` (dans `polices/`) : Shantell Sans, Asap Condensed, Barlow Condensed italique (300, 400, 800), La Belle Aurore. Formes : anciens pictos (`contenu/icones.svg`, `contenu/pictos.svg`) + points d'exclamation, croix et contours des boîtes vectorisés depuis son image (`contenu/agathe.json`, `outils/vectoriser_agathe.py`). Fonds noirs, boîtes, cadres, cases et cœurs dessinés par `contenu/dessin.js`.
 
 ## Brancher le tableur
 
@@ -25,7 +25,7 @@ navigateur et l'écran affiche « Mode test ».
 - **Chargement et apparition** : le logo 30 ans reste affiché tant que le prénom n'est pas lu (1,1 s mini, 9 s maxi), puis la
   page se dessine au feutre (`animerEcran` dans `contenu/dessin.js`, rythme réglable par `RYTHME`, rien si `prefers-reduced-motion`).
 
-Aperçu des écrans d'après : ajouter `&apres=1` au lien, et `&r=1` à `&r=5` pour simuler une réponse (numéro du
+Aperçu des écrans d'après : ajouter `&apres=1` au lien, et `&r=1` à `&r=3` pour simuler une réponse (numéro du
 choix), `&r=0` pour « pas de réponse ».
 
 ## Liens personnalisés
