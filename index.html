@@ -208,7 +208,7 @@ legend+*{clear:both}
 <div class="raison" hidden data-trait="pointilles" data-ap="46"><label class="vh" for="raison">Dis-nous en quelques mots</label><textarea id="raison" name="raison" rows="2" maxlength="400" placeholder="De quoi ça dépend ? (le lieu, le prix, la date…)"></textarea></div>
 <label class="opt" data-ap="44"><input type="radio" name="motivation" value="NON : je sais d&#x27;avance que je ne viendrai pas"><span><i class="case" data-trait="case"></i><em>NON : je sais d'avance que je ne viendrai pas</em></span></label>
     </fieldset>
-    <label class="plus" data-trait="pointilles" data-ap="60"><input type="checkbox" name="plus"><span><i class="case" data-trait="case"></i><em>Je viens avec un +1</em></span></label>
+    <label class="plus" data-trait="pointilles" hidden><input type="checkbox" name="plus"><span><i class="case" data-trait="case"></i><em>Je viens avec un +1</em></span></label>
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
   <section class="apres" hidden aria-live="polite">
@@ -258,9 +258,14 @@ function brancherEcran(ecran, contenu, config, simulation, prenomDefaut) {
   const ajuster = () => {
     const ouvert = !!(radios[1] && radios[1].checked);
     if (zoneRaison) { zoneRaison.hidden = !ouvert; if (ouvert) window.dispatchEvent(new Event('redessiner')); }
-    const non = !!(radios.length && radios[radios.length - 1].checked), bloc = plus && plus.closest('.plus');
-    if (non && plus) plus.checked = false;
-    if (bloc && pl !== 'non') { bloc.hidden = non; if (!non) window.dispatchEvent(new Event('redessiner')); }
+    // la case +1 n'apparaît que si l'invité dit OUI (1er choix) et qu'il y a droit (colonne Case +1 du tableur)
+    const oui = !!(radios[0] && radios[0].checked), bloc = plus && plus.closest('.plus');
+    if (!oui && plus) plus.checked = false;
+    if (bloc) {
+      const voir = oui && pl !== 'non';
+      if (voir && bloc.hidden) { bloc.hidden = false; window.dispatchEvent(new Event('redessiner')); requestAnimationFrame(() => requestAnimationFrame(() => window.apparaitre && window.apparaitre(bloc))); }
+      else bloc.hidden = !voir;
+    }
   };
   let prenom = (q.get('p') || '').trim().slice(0, 40) || (simulation ? (prenomDefaut || 'Prénom') : '');
   let pl = (q.get('plus') || '').toLowerCase();
@@ -785,6 +790,14 @@ window.animerEcran = function (ecran) {
       reveler(e, t * D, (e.classList.contains('forme') ? 450 : 520) * L, vertical); t += e.classList.contains('forme') ? 130 : 170;
     }
   }
+};
+
+// Fait apparaître au feutre un bloc qui vient d'être montré après coup (ex. la case +1 quand l'invité dit oui)
+window.apparaitre = function (bloc) {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  _t0 = _t0 || performance.now();
+  bloc._anim = { mode: 'trace', debut: maintenant(), duree: 600 * RYTHME.duree }; armerTrait(bloc);
+  reveler(bloc.querySelector(':scope > span'), 0, 520 * RYTHME.duree, false);
 };
 
 window.dessinerEcran = function (ecran) {
